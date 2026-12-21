@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-brick-50: oklch(0.97 0.018 45);
+  --color-brick-100: oklch(0.93 0.04 45);
+  --color-brick-600: oklch(0.56 0.15 40);
+  --color-brick-700: oklch(0.49 0.14 40);
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--color-stone-200) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-stone-200) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+body {
+  @apply bg-stone-50 text-stone-900 antialiased;
+}
