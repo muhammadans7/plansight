@@ -38,5 +38,14 @@ uv run fastapi dev app/main.py
 ```
 API: http://127.0.0.1:8000 · docs: http://127.0.0.1:8000/docs · health check: `/health`
 
+## Run the frontend
+Needs Node 22+. Start the backend first; the dev server proxies `/api`, `/health` and `/media` to it.
+```bash
+cd frontend
+npm install
+npm run dev
+```
+App: http://localhost:5173
+
 ## Status
-Work in progress: backend skeleton (FastAPI, settings, Postgres connection, CORS, `/health`).
+Work in progress: backend skeleton (FastAPI, Postgres, `/health`) and frontend skeleton (Analyze and History pages).
