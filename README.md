@@ -27,5 +27,16 @@ weights/         model weights (not committed)
 media/           uploads and result images (not committed)
 ```
 
+## Run the backend
+Needs Python 3.12, [uv](https://docs.astral.sh/uv/) and a local PostgreSQL.
+```bash
+createdb plansight
+cd backend
+cp .env.example .env        # put your Postgres user in DATABASE_URL
+uv sync
+uv run fastapi dev app/main.py
+```
+API: http://127.0.0.1:8000 · docs: http://127.0.0.1:8000/docs · health check: `/health`
+
 ## Status
-Work in progress.
+Work in progress: backend skeleton (FastAPI, settings, Postgres connection, CORS, `/health`).
