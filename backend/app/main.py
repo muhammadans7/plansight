@@ -18,13 +18,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Uploaded plans and result images, served at /media/<file>.
 app.mount("/media", StaticFiles(directory=settings.media_dir), name="media")
 
 
 @app.get("/health", tags=["health"])
 def health(db: SessionDep) -> dict[str, str]:
-    """API is up and Postgres answers."""
     try:
         db.execute(text("select 1"))
     except SQLAlchemyError:
