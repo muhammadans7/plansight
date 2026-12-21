@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Data / weights / media
+weights/*
+!weights/.gitkeep
+media/*
+!media/.gitkeep
+data/
+*.pt
+*.pth
+*.zip
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
