@@ -8,7 +8,8 @@ from app.core.config import get_settings
 from app.db.session import SessionDep
 
 settings = get_settings()
-(settings.media_dir / "uploads").mkdir(parents=True, exist_ok=True)
+for folder in ("uploads", "results"):
+    (settings.media_dir / folder).mkdir(parents=True, exist_ok=True)
 
 app = FastAPI(title="PlanSight API", version="0.1.0")
 
