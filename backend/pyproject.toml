@@ -7,5 +7,6 @@ dependencies = [
     "fastapi[standard]>=0.168.3",
     "psycopg[binary]>=3.3.10",
     "pydantic-settings>=2.16.4",
+    "pymupdf<1.27",
     "sqlalchemy>=2.1.10",
 ]
