@@ -29,7 +29,7 @@ def create_analysis(file: UploadFile, scale_ft: Annotated[float, Form(gt=0)], db
         raise HTTPException(status_code=400, detail="could not read this file")
     analysis = Analysis(filename=file.filename, image_path=image_path, width_ft=scale_ft)
     try:
-        analysis.results = analyze(media / image_path, media / overlay_path)
+        analysis.results = analyze(media / image_path, media / overlay_path, scale_ft)
         analysis.overlay_path, analysis.status = overlay_path, "done"
     except Exception:
         analysis.status = "failed"
