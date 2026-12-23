@@ -1,14 +1,15 @@
-import { LayoutGrid } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { FileDrop } from '../components/FileDrop'
-import { Card, EmptyState, PageHeader, Stat, buttonClass } from '../components/ui'
-import { createAnalysis } from '../lib/api'
+import { Results } from '../components/Results'
+import { Card, PageHeader, buttonClass } from '../components/ui'
+import { createAnalysis, type Analysis } from '../lib/api'
 
 export function Analyze() {
   const [file, setFile] = useState<File | null>(null)
   const [widthFt, setWidthFt] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
+  const [analysis, setAnalysis] = useState<Analysis | null>(null)
   const width = Number(widthFt)
   const ready = file !== null && width > 0
 
@@ -18,9 +19,9 @@ export function Analyze() {
     setSubmitting(true)
     setError('')
     try {
-      await createAnalysis(file, width)
-    } catch {
-      setError('The analysis service is not available yet.')
+      setAnalysis(await createAnalysis(file, width))
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'Something went wrong.')
     } finally {
       setSubmitting(false)
     }
@@ -57,14 +58,7 @@ export function Analyze() {
           </form>
         </Card>
         <Card title="Results">
-          <div className="grid grid-cols-3 gap-3">
-            <Stat label="Rooms" value="—" />
-            <Stat label="Total area" value="—" unit="sq ft" />
-            <Stat label="Total area" value="—" unit="marla" />
-          </div>
-          <div className="mt-5">
-            <EmptyState icon={LayoutGrid} title="No plan analyzed yet" text="Segmented walls, rooms and a room-by-room area table will appear here." />
-          </div>
+          <Results analysis={analysis} />
         </Card>
       </div>
     </>
