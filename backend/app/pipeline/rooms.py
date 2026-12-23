@@ -7,8 +7,9 @@ SQFT_PER_MARLA = 225
 
 
 def pixels_per_foot(walls: np.ndarray, width_ft: float) -> float:
-    _, _, width, _ = cv2.boundingRect(walls)
-    return width / width_ft
+    _, _, stats, _ = cv2.connectedComponentsWithStats(walls)
+    largest = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+    return stats[largest, cv2.CC_STAT_WIDTH] / width_ft
 
 
 def room_labels(walls: np.ndarray, ppf: float) -> np.ndarray:

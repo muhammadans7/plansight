@@ -2,7 +2,12 @@ import { useState, type FormEvent } from 'react'
 import { FileDrop } from '../components/FileDrop'
 import { Results } from '../components/Results'
 import { Card, PageHeader, buttonClass } from '../components/ui'
-import { createAnalysis, type Analysis } from '../lib/api'
+import { createAnalysis, type Analysis, type Method } from '../lib/api'
+
+const methods: { value: Method; label: string; hint: string }[] = [
+  { value: 'unet', label: 'U-Net', hint: 'Deep learning: walls, doors and windows' },
+  { value: 'classic', label: 'Classic CV', hint: 'Threshold, morphology, Canny and Hough' },
+]
 
 export function Analyze() {
   const [file, setFile] = useState<File | null>(null)
@@ -10,6 +15,7 @@ export function Analyze() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   const [analysis, setAnalysis] = useState<Analysis | null>(null)
+  const [method, setMethod] = useState<Method>('unet')
   const width = Number(widthFt)
   const ready = file !== null && width > 0
 
@@ -19,7 +25,7 @@ export function Analyze() {
     setSubmitting(true)
     setError('')
     try {
-      setAnalysis(await createAnalysis(file, width))
+      setAnalysis(await createAnalysis(file, width, method))
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Something went wrong.')
     } finally {
@@ -51,6 +57,18 @@ export function Analyze() {
               </span>
               <span className="mt-1.5 block text-xs text-stone-500">Real width of the drawing, used to turn pixels into square feet.</span>
             </label>
+            <fieldset>
+              <legend className="text-sm font-medium">Method</legend>
+              <div className="mt-1.5 grid grid-cols-2 gap-2">
+                {methods.map((option) => (
+                  <label key={option.value} className={`cursor-pointer rounded-lg border px-3 py-2 ${method === option.value ? 'border-brick-600 bg-brick-50' : 'border-stone-300 bg-white hover:border-stone-400'}`}>
+                    <input type="radio" name="method" value={option.value} checked={method === option.value} onChange={() => setMethod(option.value)} className="sr-only" />
+                    <span className="block text-sm font-medium">{option.label}</span>
+                    <span className="block text-xs text-stone-500">{option.hint}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             <button type="submit" disabled={!ready || submitting} className={`${buttonClass} w-full`}>
               {submitting ? 'Analyzing…' : 'Analyze plan'}
             </button>

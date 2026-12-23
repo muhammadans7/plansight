@@ -7,7 +7,7 @@ from app.core.config import get_settings
 from app.db.models import Analysis
 from app.db.session import SessionDep
 from app.pipeline.convert import to_png
-from app.pipeline.run import analyze
+from app.pipeline.run import Method, analyze
 from app.schemas import AnalysisOut
 
 ALLOWED = {".pdf", ".png", ".jpg", ".jpeg"}
@@ -16,7 +16,7 @@ router = APIRouter(prefix="/api/analyses", tags=["analyses"])
 
 
 @router.post("", response_model=AnalysisOut, status_code=201)
-def create_analysis(file: UploadFile, scale_ft: Annotated[float, Form(gt=0)], db: SessionDep) -> Analysis:
+def create_analysis(file: UploadFile, scale_ft: Annotated[float, Form(gt=0)], db: SessionDep, method: Annotated[Method, Form()] = "unet") -> Analysis:
     suffix = Path(file.filename or "").suffix.lower()
     if suffix not in ALLOWED:
         raise HTTPException(status_code=400, detail="upload a PDF, PNG or JPG")
@@ -29,7 +29,7 @@ def create_analysis(file: UploadFile, scale_ft: Annotated[float, Form(gt=0)], db
         raise HTTPException(status_code=400, detail="could not read this file")
     analysis = Analysis(filename=file.filename, image_path=image_path, width_ft=scale_ft)
     try:
-        analysis.results = analyze(media / image_path, media / overlay_path, scale_ft)
+        analysis.results = analyze(media / image_path, media / overlay_path, scale_ft, method)
         analysis.overlay_path, analysis.status = overlay_path, "done"
     except Exception:
         analysis.status = "failed"

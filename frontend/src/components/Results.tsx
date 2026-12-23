@@ -12,6 +12,9 @@ export function Results({ analysis }: { analysis: Analysis | null }) {
         <Stat label="Rooms" value={results ? String(results.rooms.length) : '—'} />
         <Stat label="Total area" value={results ? format(results.total_sqft) : '—'} unit="sq ft" />
         <Stat label="Total area" value={results ? format(results.total_marla) : '—'} unit="marla" />
+        {results?.doors != null && <Stat label="Doors" value={String(results.doors)} />}
+        {results?.windows != null && <Stat label="Windows" value={String(results.windows)} />}
+        {results && <Stat label="Method" value={results.method === 'unet' ? 'U-Net' : 'Classic CV'} />}
       </div>
       <div className="mt-5">
         {!analysis && <EmptyState icon={LayoutGrid} title="No plan analyzed yet" text="Segmented walls, rooms and a room-by-room area table will appear here." />}
