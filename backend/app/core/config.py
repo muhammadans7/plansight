@@ -8,6 +8,7 @@ class Settings(BaseSettings):
 
     database_url: str
     media_dir: Path = Path("../media")
+    weights_path: Path = Path("../weights/plansight_unet.pt")
     cors_origins: list[str] = ["http://localhost:5173"]
 
 
